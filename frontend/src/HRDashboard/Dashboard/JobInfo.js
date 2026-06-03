@@ -1,7 +1,7 @@
-import React, { useState, useEffect } from 'react';
-import axios from 'axios';
-import { Link } from 'react-router-dom';
-import './JobInfo.css';
+import React, { useState, useEffect } from "react";
+import axios from "axios";
+import { Link } from "react-router-dom";
+import "./JobInfo.css";
 
 export const JobInfo = () => {
   const [jobs, setJobs] = useState([]);
@@ -10,12 +10,14 @@ export const JobInfo = () => {
   useEffect(() => {
     const fetchJobs = async () => {
       try {
-        const response = await axios.get(`${process.env.REACT_APP_API_URL}/api/jobs/`);
+        const response = await axios.get(
+          `${process.env.REACT_APP_API_URL}/api/jobs/`,
+        );
         if (response.data) {
           setJobs(response.data);
         }
       } catch (error) {
-        console.error('Error fetching job data:', error);
+        console.error("Error fetching job data:", error);
       } finally {
         setLoading(false);
       }
@@ -47,9 +49,11 @@ export const JobInfo = () => {
     <div className="job-container">
       <div className="job-header">
         <h1>Open Positions</h1>
-        <p className="job-count">{jobs.length} {jobs.length === 1 ? 'position' : 'positions'} available</p>
+        <p className="job-count">
+          {jobs.length} {jobs.length === 1 ? "position" : "positions"} available
+        </p>
       </div>
-      
+
       <div className="job-grid">
         {jobs.map((job, index) => (
           <div className="job-card" key={index}>
@@ -57,7 +61,9 @@ export const JobInfo = () => {
               <div className="job-icon-wrapper">
                 <span className="job-icon">💼</span>
               </div>
-              <span className={`employment-badge ${job.employmentType.toLowerCase().replace(' ', '-')}`}>
+              <span
+                className={`employment-badge ${job.employmentType.toLowerCase().replace(" ", "-")}`}
+              >
                 {job.employmentType}
               </span>
             </div>
@@ -80,15 +86,22 @@ export const JobInfo = () => {
                 <div className="meta-item">
                   <span className="meta-icon">📅</span>
                   <span className="meta-text">
-                    Closes {new Date(job.applicationDeadline).toLocaleDateString('en-US', { 
-                      month: 'short', 
-                      day: 'numeric' 
-                    })}
+                    Closes{" "}
+                    {new Date(job.applicationDeadline).toLocaleDateString(
+                      "en-US",
+                      {
+                        month: "short",
+                        day: "numeric",
+                      },
+                    )}
                   </span>
                 </div>
               </div>
 
-              <Link to={`/jobs/${job.id}/applicants`} className="view-applicants-link">
+              <Link
+                to={`/jobs/${job.id}/applicants`}
+                className="view-applicants-link"
+              >
                 <button className="view-applicants-btn">
                   View Applicants
                   <span className="btn-arrow">→</span>
