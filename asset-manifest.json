@@ -1,0 +1,13 @@
+{
+  "files": {
+    "main.css": "/Smart_Recruitment/static/css/main.de5c6733.css",
+    "main.js": "/Smart_Recruitment/static/js/main.14d2370d.js",
+    "index.html": "/Smart_Recruitment/index.html",
+    "main.de5c6733.css.map": "/Smart_Recruitment/static/css/main.de5c6733.css.map",
+    "main.14d2370d.js.map": "/Smart_Recruitment/static/js/main.14d2370d.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.de5c6733.css",
+    "static/js/main.14d2370d.js"
+  ]
+}
