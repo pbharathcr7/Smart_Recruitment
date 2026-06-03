@@ -1,12 +1,14 @@
 from dotenv import load_dotenv
-from langchain_google_genai import GoogleGenerativeAI
+from langchain_google_genai import ChatGoogleGenerativeAI
 from datetime import datetime, timedelta
 import json
 import os
+import re
 
 load_dotenv()
 api_key = os.getenv("GOOGLE_API_KEY")
-model = GoogleGenerativeAI(model="gemini-2.5-flash", google_api_key=api_key)
+model_name = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+model = ChatGoogleGenerativeAI(model=model_name, google_api_key=api_key)
 
 today_date = datetime.now()
 deadline_date = today_date + timedelta(days=7)
@@ -23,8 +25,7 @@ def generate_job_description(msg):
     try:
         result = model.invoke(prompt)
         # Try to extract JSON from the result
-        import re
-        match = re.search(r'\{.*\}', str(result).replace('\n', ''))
+        match = re.search(r'\{.*\}', result.content.replace('\n', ''))
         if match:
             return json.loads(match.group())
         else:

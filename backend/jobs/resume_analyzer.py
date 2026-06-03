@@ -2,15 +2,14 @@ import os
 import re
 import json
 from dotenv import load_dotenv
-from langchain_google_genai import GoogleGenerativeAI
-from langchain.prompts import PromptTemplate
-from langchain.chains import LLMChain
+from langchain_google_genai import ChatGoogleGenerativeAI
 
 class ResumeAnalyzer:
     def __init__(self):
         load_dotenv()
         api_key = os.getenv("GOOGLE_API_KEY")
-        self.llm = GoogleGenerativeAI(model="gemini-2.5-flash", google_api_key=api_key)
+        model_name = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+        self.llm = ChatGoogleGenerativeAI(model=model_name, google_api_key=api_key)
         self.prompt = (
             "You are an HR assistant. Evaluate this resume based on the job description and the required skills. "
             "Score the resume on relevance, experience, skills match, and formatting. "
@@ -29,7 +28,7 @@ class ResumeAnalyzer:
         try:
             result = self.llm.invoke(prompt_filled)
             # Try to extract JSON from the result
-            match = re.search(r'\{.*\}', str(result).replace('\n', ''))
+            match = re.search(r'\{.*\}', result.content.replace('\n', ''))
             if match:
                 return json.loads(match.group())
             else:

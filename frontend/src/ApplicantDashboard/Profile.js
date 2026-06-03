@@ -31,7 +31,7 @@ const Profile = () => {
 
             try {
                 // Fetch the profile using the logged-in user's data
-                const response = await axios.get(`http://localhost:8000/api/accounts/applicants/`, {
+                const response = await axios.get(`${process.env.REACT_APP_API_URL}/api/accounts/applicants/`, {
                     headers: {
                         'Authorization': `Bearer ${token}`,
                     },
@@ -87,7 +87,7 @@ const Profile = () => {
         try {
             if (profileExists) {
                 // Update existing profile
-                const response = await axios.put(`http://localhost:8000/api/accounts/applicants/`, formData, {
+                const response = await axios.put(`${process.env.REACT_APP_API_URL}/api/accounts/applicants/`, formData, {
                     headers: {
                         'Content-Type': 'multipart/form-data',
                         'Authorization': `Bearer ${token}`,
@@ -96,7 +96,7 @@ const Profile = () => {
                 alert('Profile updated:', response.data);
             } else {
                 // Create new profile
-                const response = await axios.post(`http://localhost:8000/api/accounts/applicants/`, formData, {
+                const response = await axios.post(`${process.env.REACT_APP_API_URL}/api/accounts/applicants/`, formData, {
                     headers: {
                         'Content-Type': 'multipart/form-data',
                         'Authorization': `Bearer ${token}`,

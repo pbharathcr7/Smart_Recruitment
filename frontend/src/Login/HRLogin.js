@@ -37,7 +37,7 @@ const HRLogin = () => {
     const handleSubmit = async (e) => {
         e.preventDefault();
         try {
-            const response = await axios.post('http://127.0.0.1:8000/api/accounts/login/', { email, password });
+            const response = await axios.post(`${process.env.REACT_APP_API_URL}/api/accounts/login/`, { email, password });
 
             const { access, refresh } = response.data.user; 
             localStorage.setItem('accessToken', access);

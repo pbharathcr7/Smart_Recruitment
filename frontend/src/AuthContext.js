@@ -25,7 +25,7 @@ export const AuthProvider = ({ children }) => {
         const refreshToken = localStorage.getItem('refreshToken');
         if (refreshToken) {
             try {
-                const response = await axios.post('http://127.0.0.1:8000/api/accounts/token/refresh/', { refresh: refreshToken });
+                const response = await axios.post(`${process.env.REACT_APP_API_URL}/api/accounts/token/refresh/`, { refresh: refreshToken });
                 const newAccessToken = response.data.access;
                 localStorage.setItem('accessToken', newAccessToken); // Update access token
                 return newAccessToken;

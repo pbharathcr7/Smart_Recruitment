@@ -36,7 +36,7 @@ function Jobcreation() {
     };
   
     try {
-      const response = await axios.post('http://localhost:8000/api/jobs/', jobData);
+      const response = await axios.post(`${process.env.REACT_APP_API_URL}/api/jobs/`, jobData);
       console.log('Job published successfully:', response.data);
       setFormData({
         jobTitle: '',
@@ -65,7 +65,7 @@ function Jobcreation() {
 
     setLoading(true);
     try {
-        const response = await axios.post('http://localhost:8000/api/jobs/generate-job/', { jobTitle: formData.jobTitle });
+        const response = await axios.post(`${process.env.REACT_APP_API_URL}/api/jobs/generate-job/`, { jobTitle: formData.jobTitle });
         const generatedData = response.data;
 
 

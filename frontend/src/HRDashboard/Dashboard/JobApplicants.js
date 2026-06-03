@@ -20,7 +20,7 @@ export const JobApplicants = () => {
       if (!token) return;
 
       try {
-        const response = await axios.get(`http://localhost:8000/api/jobs/${jobId}/applicants/`, {
+        const response = await axios.get(`${process.env.REACT_APP_API_URL}/api/jobs/${jobId}/applicants/`, {
           headers: {
             Authorization: `Bearer ${token}`,
           },
@@ -43,7 +43,7 @@ export const JobApplicants = () => {
     setAnalyzing(applicantId);
     try {
       const response = await axios.post(
-        `http://localhost:8000/api/jobs/analyze_resume/${applicantId}/${jobId}/`,
+        `${process.env.REACT_APP_API_URL}/api/jobs/analyze_resume/${applicantId}/${jobId}/`,
         {},
         {
           headers: {

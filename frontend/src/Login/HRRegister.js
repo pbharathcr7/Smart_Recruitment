@@ -36,7 +36,7 @@ const HRRegister = () => {
     const handleSubmit = async (e) => {
         e.preventDefault();
         try {
-            const response = await axios.post('http://127.0.0.1:8000/api/accounts/register/', { username, email, password });
+            const response = await axios.post(`${process.env.REACT_APP_API_URL}/api/accounts/register/`, { username, email, password });
             alert(response.data.message);
             navigate('/login');
         } catch (error) {
