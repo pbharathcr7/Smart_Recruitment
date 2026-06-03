@@ -11,7 +11,7 @@ services:
       - key: DJANGO_DEBUG
         value: "0"
       - key: DJANGO_ALLOWED_HOSTS
-        value: smart-recruitment-backend.onrender.com
+        value: smart-recruitment-rhr1.onrender.com
       - key: FRONTEND_URL
         value: https://pbharathcr7.github.io/Smart_Recruitment
       - key: GOOGLE_API_KEY
